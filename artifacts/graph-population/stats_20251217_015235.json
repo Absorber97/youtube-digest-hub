@@ -1,0 +1,12 @@
+{
+  "total_symbols": 301,
+  "total_edges": 1793,
+  "resolved_edges": 83,
+  "resolution_rate": 4.629113218070273,
+  "by_symbol_type": {
+    "function": 78,
+    "method": 5
+  },
+  "avg_confidence": 0.9749397590361446,
+  "with_alternatives": 5
+}

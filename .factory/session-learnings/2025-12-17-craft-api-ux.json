@@ -1,0 +1,114 @@
+{
+  "session_id": "2025-12-17-craft-api-ux",
+  "project": "youtube-digest-hub",
+  "date": "2025-12-17",
+  "summary": "Craft API integration debugging and seamless UX implementation",
+  
+  "root_cause": {
+    "issue": "Craft API returning 404/Failed to fetch",
+    "cause": "Wrong URL format saved in localStorage",
+    "wrong_patterns": [
+      "https://connect.craft.do/link/{id}/docs/v1",
+      "https://connect.craft.do/link/{id}/api/v1"
+    ],
+    "correct_pattern": "https://connect.craft.do/links/{id}/api/v1",
+    "validation_regex": "^https://connect\\.craft\\.do/links/[A-Za-z0-9]+/api/v1$"
+  },
+  
+  "craft_api": {
+    "base_url_format": "https://connect.craft.do/links/{connectionId}/api/v1",
+    "endpoints": {
+      "list_documents": {
+        "method": "GET",
+        "path": "/documents",
+        "response": {
+          "items": [
+            {
+              "id": "string",
+              "title": "string",
+              "isDeleted": "boolean"
+            }
+          ]
+        }
+      }
+    }
+  },
+  
+  "ux_patterns": {
+    "seamless_paste_clear": {
+      "empty_state": "Show paste clipboard icon",
+      "has_value_state": "Show clear (X) icon",
+      "validation": {
+        "on_paste": "immediate",
+        "on_blur": "if status is idle",
+        "on_type": "reset to idle"
+      }
+    },
+    "confirmation_dialogs": {
+      "trigger_types": ["craft", "openai", "google", "all"],
+      "purpose": "Prevent accidental deletion of sensitive data"
+    },
+    "icons": {
+      "paste": "Copy01Icon",
+      "clear": "Cancel01Icon",
+      "loading": "Loading03Icon",
+      "valid": "CheckmarkCircle02Icon",
+      "invalid": "AlertCircleIcon"
+    }
+  },
+  
+  "bugs_fixed": {
+    "infinite_loop": {
+      "cause": "useEffect dependency causing re-fetch loop",
+      "solution": "useRef to track fetched URL"
+    },
+    "dialog_autofocus": {
+      "cause": "Dialog auto-focuses first focusable element",
+      "solution": "Hidden span with tabIndex={0} as first child"
+    },
+    "redundant_icons": {
+      "cause": "Status icons shown in input AND label",
+      "solution": "Remove from input, keep in label only"
+    },
+    "vertical_alignment": {
+      "cause": "Flex items not vertically centered",
+      "solution": "Add items-center to flex container"
+    }
+  },
+  
+  "files_modified": [
+    "components/hero/ConfigDialog.tsx",
+    "components/hero/YouTubeInputHero.tsx",
+    "components/hero/CraftDocumentSelect.tsx",
+    "lib/craft/documents-api.ts",
+    "lib/craft/storage.ts"
+  ],
+  
+  "debugging_tools": [
+    "chrome-list-network (Chrome DevTools MCP)",
+    "chrome-list-console",
+    "nextdev-browser (localStorage manipulation)",
+    "curl (API verification)"
+  ],
+  
+  "reference_patterns": {
+    "source": "maia-core",
+    "components": [
+      "InputGroup + InputGroupAddon",
+      "ComboboxClear with Cancel01Icon"
+    ],
+    "file": "maia-core/components/ui/combobox.tsx"
+  },
+  
+  "spec_docs": [
+    ".factory/docs/2025-12-17-fix-craft-document-selection-rate-limit-url-typo.md",
+    ".factory/docs/2025-12-17-root-cause-typo-in-craft-connection-url-0-vs-o.md",
+    ".factory/docs/2025-12-17-craft-url-validation-before-save.md",
+    ".factory/docs/2025-12-17-seamless-paste-clear-ux-for-url-api-key-inputs.md"
+  ],
+  
+  "git_commits": [
+    "1238784 - feat: Enhance Craft API integration with configurable URL and document selection",
+    "aeb7ae5 - feat: Implement tri-state visual experience system"
+  ]
+}

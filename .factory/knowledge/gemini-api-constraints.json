@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "created": "2025-12-17",
+  "project": "youtube-digest-hub",
+  
+  "constraints": {
+    "gemini_thinkingconfig_structured_output": {
+      "severity": "critical",
+      "description": "Gemini API hangs indefinitely when thinkingConfig is combined with streamObject/generateObject (JSON schema mode)",
+      "symptoms": [
+        "Request returns HTTP 200 but zero chunks received",
+        "TTFB > 20 seconds then timeout",
+        "Frontend stuck on 'Waiting for AI response...'"
+      ],
+      "root_cause": "thinkingConfig (thinkingLevel/thinkingBudget) conflicts with response_mime_type=application/json",
+      "solution": "Remove thinkingConfig from getProviderOptions() when using structured outputs",
+      "files_affected": ["lib/ai/provider.ts"],
+      "reference": "https://stackoverflow.com/questions/79629461"
+    }
+  },
+  
+  "patterns": {
+    "sse_error_handling": {
+      "description": "Centralized error classification for SSE streams",
+      "implementation": {
+        "error_types_file": "lib/ai/error-types.ts",
+        "classifications": ["quota", "rate_limit", "auth", "timeout", "model_unavailable", "parse_error", "network", "unknown"],
+        "frontend_state": "aiError in useProcessStream hook",
+        "ui_feedback": "Toast notifications in HeroSection.tsx"
+      },
+      "files_affected": [
+        "lib/ai/error-types.ts",
+        "lib/ai/tiered-processor.ts", 
+        "app/api/process/stream/route.ts",
+        "hooks/useProcessStream.ts",
+        "components/hero/HeroSection.tsx"
+      ]
+    },
+    
+    "duration_based_feature_gating": {
+      "description": "Enable/disable features based on video duration and model capabilities",
+      "threshold_minutes": 20,
+      "implementation": {
+        "capabilities_file": "lib/ai/models.ts",
+        "gating_file": "components/hero/steps/VideoConfigStep.tsx",
+        "capability_field": "maxDurationForFullFeatures"
+      },
+      "model_matrix": {
+        "gpt-5.2": {"actionItems": true, "multiLanguage": true, "maxDuration": null},
+        "gpt-5-mini": {"actionItems": true, "multiLanguage": true, "maxDuration": 20},
+        "gemini-3-pro-preview": {"actionItems": true, "multiLanguage": true, "maxDuration": null},
+        "gemini-3-flash-preview": {"actionItems": true, "multiLanguage": true, "maxDuration": 20}
+      }
+    }
+  },
+  
+  "debugging": {
+    "chrome_devtools_mcp": {
+      "console": "chrome-list-console",
+      "network_list": "chrome-list-network", 
+      "network_detail": "chrome-get-network (pass reqid)"
+    },
+    "nextjs_devtools_mcp": {
+      "discover": "nextdev-index",
+      "call": "nextdev-call (port must be STRING '3000' not number)",
+      "logs": ".next/dev/logs/next-development.log"
+    },
+    "artifacts_location": "oak-management/artifacts/diagnostics/"
+  }
+}

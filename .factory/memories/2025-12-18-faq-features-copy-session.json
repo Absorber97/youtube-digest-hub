@@ -1,0 +1,140 @@
+{
+  "sessionId": "faq-features-copy-2025-12-18",
+  "date": "2025-12-18",
+  "project": "youtube-digest-hub",
+  "summary": "Updated FAQ and Features copy with Apple + Chibi marketing style",
+  
+  "brandVoice": {
+    "style": "Apple + Chibi",
+    "appleElements": [
+      "Keep up with everything",
+      "Built for this. Only this.",
+      "Simple as that.",
+      "Everything in one place, ready to use."
+    ],
+    "chibiElements": [
+      "Pinky promise",
+      "BFFs only",
+      "Oddly satisfying",
+      "(in a good way!)",
+      "proxy servers, you know",
+      "Honestly, can't go wrong!"
+    ],
+    "rules": [
+      "NO 'we' - use 'Craftie' as subject",
+      "NOT arrogant - warm and welcoming",
+      "Don't mention specific rare languages",
+      "BYOK = Proxy BYOK (not API keys)",
+      "Completely free - limits due to proxy servers"
+    ]
+  },
+  
+  "corrections": {
+    "byokMeaning": {
+      "before": "API keys",
+      "after": "Proxy BYOK (coming soon)"
+    },
+    "costReason": {
+      "before": "running servers",
+      "after": "proxy servers / limits"
+    },
+    "freeStatus": {
+      "before": "mostly free",
+      "after": "Completely free"
+    },
+    "languageCount": {
+      "before": "95+",
+      "after": "110+"
+    }
+  },
+  
+  "filesModified": [
+    "components/sections/FAQ.tsx",
+    "components/sections/Features.tsx"
+  ],
+  
+  "faqTopics": [
+    "Prompt Mode vs Auto Mode",
+    "MCP prompts vs Manual prompts",
+    "Processing time expectations",
+    "YouTube Shorts support",
+    "Video failure reasons (proxy, AI rate limits, captions)",
+    "Free tier + BYOK coming soon",
+    "AI model recommendations",
+    "Why Craftie beats generic ChatGPT"
+  ],
+  
+  "modeExplanations": {
+    "promptMode": "Creates note with placeholders + prompts for ChatGPT/Claude/Gemini",
+    "autoMode": "User adds API key, Craftie fills everything automatically",
+    "mcpPrompts": "Works with Craft's AI integration directly",
+    "manualPrompts": "Copy-paste into any AI chat"
+  },
+  
+  "processingExpectations": {
+    "shorts": "Under 30 seconds",
+    "regularVideos": "About a minute",
+    "longPodcasts": "A few minutes"
+  },
+  
+  "failureReasons": [
+    {
+      "reason": "Proxy servers busy",
+      "solution": "Try again in a few minutes"
+    },
+    {
+      "reason": "AI rate limits",
+      "solution": "Tweak Advanced Settings or use Prompt Mode"
+    },
+    {
+      "reason": "Missing YouTube captions",
+      "solution": "Nothing Craftie can do - needs captions"
+    }
+  ],
+  
+  "featuresCards": {
+    "speed": {
+      "oldTitle": "Your Time is Too Precious for This",
+      "newTitle": "Keep Up With Everything",
+      "newTagline": "There's always another video. Now there's a better way."
+    },
+    "privacy": {
+      "title": "What Happens Here, Stays... Nowhere",
+      "tagline": "No accounts. No tracking. Pinky promise."
+    },
+    "transparency": {
+      "oldTitle": "No Secrets, No Surprises",
+      "newTitle": "Built for This. Only This.",
+      "newTagline": "Not another chatbot. A purpose-built companion."
+    },
+    "free": {
+      "oldTitle": "Yes, Actually Free",
+      "newTitle": "Completely Free",
+      "newTagline": "No catch. No tricks. Just beautiful notes."
+    }
+  },
+  
+  "relatedDocs": [
+    ".factory/docs/2025-12-18-faq-features-apple-chibi-style.md",
+    "oak-management/artifacts/improved-prompts/2025-12-18/faq-features-copy-crafty-chibi.md"
+  ],
+  
+  "memoryReferences": {
+    "serena": "sessions/2025-12-18-faq-features-copy-update",
+    "core": "cmjbm9t7i000vnq1yxkby0jfr"
+  },
+  
+  "lessonsLearned": [
+    "Apple + Chibi = aspirational clarity + warm personality",
+    "No 'we' - solo developer, use 'Craftie' as subject",
+    "BYOK means Proxy BYOK, not API keys",
+    "Always explain all modes (Prompt/Auto, MCP/Manual)",
+    "Include failure reasons and solutions in FAQ",
+    "Keep feature themes consistent (Speed/Privacy/Transparency/Free)"
+  ],
+  
+  "status": {
+    "typeCheck": "passing",
+    "readyToCommit": true
+  }
+}

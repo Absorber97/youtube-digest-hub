@@ -1,0 +1,61 @@
+{
+  "session": {
+    "date": "2025-12-18",
+    "project": "youtube-digest-hub (Craftie)",
+    "serena_memory_id": "session/craftie/2025-12-18-mcp-chunked-prompts-fixes",
+    "core_memory_id": "cmjb30epm000nnq1ymxas0wfd"
+  },
+  "commits": ["3d348e6", "a98fd73", "590ef28", "c161b09"],
+  "bugs_fixed": {
+    "mcpPrompts_not_passed": {
+      "file": "components/hero/HeroSection.tsx",
+      "line": "~470",
+      "fix": "Added mcpPrompts: result.mcpPrompts to PROCESS_COMPLETE event"
+    },
+    "actionItems_gated": {
+      "file": "components/hero/HeroSection.tsx",
+      "lines": [422, 451],
+      "fix": "Changed actionItemsEnabled: aiEnabledWithKey && config.actionItemsEnabled to config.actionItemsEnabled"
+    },
+    "manual_action_items_missing": {
+      "file": "lib/prompts/generator.ts",
+      "line": "~225",
+      "fix": "Added generateActionItemsWithTranscript() helper"
+    },
+    "checkbox_controlled": {
+      "file": "components/hero/steps/VideoConfigStep.tsx",
+      "line": 351,
+      "fix": "checked={config.aiSummaryEnabled ?? true}"
+    }
+  },
+  "key_files": {
+    "prompts": [
+      "lib/prompts/generator.ts",
+      "lib/prompts/templates.ts",
+      "lib/prompts/chunker.ts"
+    ],
+    "data_flow": [
+      "app/api/process/stream/route.ts",
+      "hooks/useProcessStream.ts",
+      "components/hero/HeroSection.tsx",
+      "lib/machines/workflowMachine.ts"
+    ],
+    "ui": [
+      "components/PromptCopyPanel.tsx",
+      "components/hero/steps/VideoConfigStep.tsx",
+      "components/hero/steps/ResultsStep.tsx"
+    ]
+  },
+  "patterns_learned": {
+    "xstate_sse": "Explicitly include ALL fields in XState event payload",
+    "controlled_components": "Use nullish coalescing for XState-derived checkbox state",
+    "feature_toggles": "Don't gate user toggles behind unrelated conditions",
+    "debugging": "Add console.log at each data flow step: API → Hook → Event → Component"
+  },
+  "chrome_devtools_skills": {
+    "list_console": "chrome-list-console",
+    "list_network": "chrome-list-network",
+    "evaluate": "chrome-eval with {\"function\": \"() => {...}\"}"
+  },
+  "data_flow_pattern": "UserConfig → HeroSection → API/stream → generateCopyPrompts → SSE → useProcessStream → PROCESS_COMPLETE → XState → ResultsStep → PromptCopyPanel"
+}

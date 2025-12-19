@@ -1,0 +1,14 @@
+# Craftie - AI Crawler Guidance
+name: Craftie
+url: https://craftie.tech
+purpose: Transform YouTube videos into beautiful Craft notes
+creator: Steve Oak (Okkar Kyaw)
+
+## Capabilities
+- AI-powered video summarization
+- Action item extraction
+- Multi-language translation
+- Export to Craft notes
+
+## Target Users
+Content creators, students, researchers, knowledge workers

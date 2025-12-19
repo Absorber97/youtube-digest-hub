@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* Dark theme with warm gold accent - #141425 background, #ffca7f accent (from prototype) */
+:root {
+  --background: #141425;
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #ffffff;
+  --popover: rgba(255, 255, 255, 0.05);
+  --popover-foreground: #ffffff;
+  --primary: #ffca7f;
+  --primary-foreground: #141425;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --accent: #ffca7f;
+  --accent-foreground: #141425;
+  --destructive: #dc2626;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #ffca7f;
+  --chart-1: #ffca7f;
+  --chart-2: #ffc266;
+  --chart-3: #ffb84d;
+  --chart-4: #ffae33;
+  --chart-5: #ffa41a;
+  --radius: 0.875rem;
+  --sidebar: #141425;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffca7f;
+  --sidebar-primary-foreground: #141425;
+  --sidebar-accent: #ffca7f;
+  --sidebar-accent-foreground: #141425;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #ffca7f;
+}
+
+/* Keep .dark class for compatibility - same as root */
+.dark {
+  --background: #141425;
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #ffffff;
+  --popover: rgba(255, 255, 255, 0.05);
+  --popover-foreground: #ffffff;
+  --primary: #ffca7f;
+  --primary-foreground: #141425;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --accent: #ffca7f;
+  --accent-foreground: #141425;
+  --destructive: #dc2626;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #ffca7f;
+  --chart-1: #ffca7f;
+  --chart-2: #ffc266;
+  --chart-3: #ffb84d;
+  --chart-4: #ffae33;
+  --chart-5: #ffa41a;
+  --sidebar: #141425;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffca7f;
+  --sidebar-primary-foreground: #141425;
+  --sidebar-accent: #ffca7f;
+  --sidebar-accent-foreground: #141425;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #ffca7f;
+}
+
+/* Handwritten font for tagline - uses --font-handwritten CSS variable from layout */
+.font-handwritten {
+  font-family: var(--font-handwritten), cursive;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Accordion animations using Radix CSS variables */
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.3s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.3s ease-out;
+}
+
+/* Sonner toast overrides - glassmorphic pill style */
+[data-sonner-toast] {
+  --normal-bg: rgba(20, 20, 37, 0.8) !important;
+  --normal-border: rgba(255, 255, 255, 0.1) !important;
+  --success-bg: rgba(6, 78, 59, 0.8) !important;
+  --success-border: rgba(16, 185, 129, 0.2) !important;
+  --error-bg: rgba(127, 29, 29, 0.8) !important;
+  --error-border: rgba(239, 68, 68, 0.2) !important;
+  --warning-bg: rgba(120, 53, 15, 0.8) !important;
+  --warning-border: rgba(245, 158, 11, 0.2) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  background: var(--success-bg) !important;
+  border-color: var(--success-border) !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  background: var(--error-bg) !important;
+  border-color: var(--error-border) !important;
+}
+
+[data-sonner-toast][data-type="warning"] {
+  background: var(--warning-bg) !important;
+  border-color: var(--warning-border) !important;
+}
+
+/* Glassmorphic utility classes */
+.glass-card {
+  @apply bg-white/8 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl;
+}
+
+.glass-inner {
+  @apply bg-white/8 border border-white/10 rounded-xl;
+}
+
+.glass-elevated {
+  @apply bg-white/5 border border-white/10 rounded-lg;
+}
+
+/* CLS Prevention - Aspect ratio utilities for dynamic content */
+.aspect-video-thumbnail {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.aspect-hero {
+  aspect-ratio: 1920 / 1080;
+  width: 100%;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+/* Skeleton placeholder with reserved space */
+.skeleton-video {
+  aspect-ratio: 16 / 9;
+  min-height: 180px;
+  @apply bg-white/10 animate-pulse rounded-xl;
+}
+
+.skeleton-card {
+  min-height: 200px;
+  @apply bg-white/10 animate-pulse rounded-2xl;
+}
+
+/* Content visibility for off-screen optimization */
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* GPU-accelerated animation hints - use sparingly */
+.gpu-accelerated {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}

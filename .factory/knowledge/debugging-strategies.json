@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "created": "2025-12-17",
+  "project": "youtube-digest-hub",
+  
+  "strategies": {
+    "api_streaming_issues": {
+      "description": "Debugging AI API streaming issues (stuck, timeout, no response)",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Check browser console",
+          "tool": "chrome-list-console",
+          "look_for": ["Error messages", "[HeroSection] logs", "XMLHttpRequest errors"]
+        },
+        {
+          "step": 2,
+          "action": "Check network requests",
+          "tool": "chrome-list-network",
+          "look_for": ["POST /api/process/stream", "status codes", "timing"]
+        },
+        {
+          "step": 3,
+          "action": "Get request details",
+          "tool": "chrome-get-network",
+          "params": {"reqid": "<from step 2>"},
+          "look_for": ["TTFB timing", "Response body", "Error messages in SSE data"]
+        },
+        {
+          "step": 4,
+          "action": "Check Next.js server logs",
+          "tool": "nextdev-call",
+          "params": {"port": "3000", "toolName": "get_logs"},
+          "note": "PORT MUST BE STRING NOT NUMBER"
+        },
+        {
+          "step": 5,
+          "action": "Read server log file",
+          "path": ".next/dev/logs/next-development.log",
+          "look_for": ["[AI:ERROR]", "[API:ERROR]", "AI_RetryError", "quota exceeded"]
+        }
+      ]
+    },
+    
+    "quota_rate_limit_errors": {
+      "description": "User sees stuck UI but server has quota/rate limit error",
+      "symptoms": [
+        "HTTP 200 returned but no data",
+        "Server logs show AI_RetryError or quota exceeded",
+        "Frontend stuck on 'Waiting for AI response...'"
+      ],
+      "diagnosis": [
+        "Check server logs for 'quota', 'rate limit', '429'",
+        "Check network response body for error SSE events"
+      ],
+      "solution": {
+        "immediate": "Wait 60-90 seconds for quota reset",
+        "permanent": "Ensure error classification and SSE error events are properly wired"
+      }
+    }
+  },
+  
+  "mcp_tool_gotchas": {
+    "nextdev-call": {
+      "issue": "Port parameter must be string",
+      "wrong": {"port": 3000},
+      "correct": {"port": "3000"}
+    },
+    "chrome-get-network": {
+      "issue": "Need reqid from chrome-list-network first",
+      "workflow": "chrome-list-network -> find reqid -> chrome-get-network"
+    }
+  },
+  
+  "artifacts_storage": {
+    "diagnostics": "oak-management/artifacts/diagnostics/",
+    "research": "oak-management/artifacts/research/",
+    "browser": "oak-management/artifacts/browser/"
+  }
+}

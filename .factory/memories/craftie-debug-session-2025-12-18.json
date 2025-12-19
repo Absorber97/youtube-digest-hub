@@ -1,0 +1,127 @@
+{
+  "sessionId": "craftie-debug-2025-12-18",
+  "date": "2025-12-18",
+  "project": "youtube-digest-hub",
+  "summary": "Extensive debugging session fixing Craft API 400 errors and adding progress UI features",
+  
+  "bugs": {
+    "craftApiPositionFormat": {
+      "severity": "critical",
+      "status": "fixed",
+      "rootCause": "Craft API position format mismatch - Daily Notes API uses date:'today', Documents API requires pageId",
+      "errorSignature": "Validation failed: pageId expected string, received undefined",
+      "locations": [
+        {
+          "file": "lib/craft/api-client.ts",
+          "function": "sendProgressively",
+          "line": "~243",
+          "before": "position = { position: 'end', date: 'today' }",
+          "after": "position = { position: 'end', pageId: config.documentId }"
+        },
+        {
+          "file": "lib/craft/api-client.ts",
+          "function": "sendSingleRequest",
+          "line": "~378",
+          "before": "default param: { position: 'end', date: 'today' }",
+          "after": "default param: { position: 'end' }"
+        },
+        {
+          "file": "lib/craft/adaptive-uploader.ts",
+          "function": "uploadWithAdaptiveRetry",
+          "line": "~341",
+          "before": "default param: { position: 'end', date: 'today' }",
+          "after": "default param: { position: 'end' }"
+        }
+      ],
+      "diagnosticsAdded": [
+        "[AdaptiveUploader] Position: JSON.stringify(position)",
+        "[Craft] Position: JSON.stringify(position)"
+      ]
+    },
+    "nextjsHmrIssue": {
+      "severity": "medium",
+      "status": "documented",
+      "rootCause": "Server-side /lib/ files don't hot-reload with Turbopack",
+      "solution": "Requires full dev server restart: rm -rf .next && pnpm dev"
+    },
+    "undefinedMarkdown": {
+      "severity": "medium",
+      "status": "fixed",
+      "rootCause": "Some blocks had undefined markdown property",
+      "solution": "Added ensureMarkdown() sanitization function in api-client.ts"
+    }
+  },
+  
+  "features": {
+    "tierProgressBar": {
+      "description": "Animated progress bar showing AI processing stages for long videos",
+      "stages": ["Analyzing segments", "Synthesizing summary", "Identifying topics", "Summarizing sections"],
+      "sseEvent": "tier-progress",
+      "files": ["hooks/useProcessStream.ts", "components/ProcessingSteps.tsx"]
+    },
+    "translationProgress": {
+      "description": "Shows chunk progress: 'Translating chunk 15/51 [=====>----] 29%'",
+      "sseEvent": "translation-focus",
+      "files": ["hooks/useProcessStream.ts", "components/ProcessingSteps.tsx"]
+    },
+    "actionItemsIndicator": {
+      "description": "Animated pulsing indicator during action items extraction",
+      "files": ["components/ProcessingSteps.tsx"]
+    }
+  },
+  
+  "architecture": {
+    "videoProcessingTiers": {
+      "SHORT": {"duration": "<=15min", "approach": "single-pass", "maxSections": 5, "timeout": "90s"},
+      "MEDIUM": {"duration": "15-45min", "approach": "adaptive", "maxSections": 8, "timeout": "120s"},
+      "LONG": {"duration": "45-90min", "approach": "two-pass", "maxSections": 10, "timeout": "150s"},
+      "EXTENDED": {"duration": "90+min", "approach": "hierarchical", "maxSections": 12, "timeout": "210s"}
+    },
+    "craftApiModes": {
+      "dailyNotes": {"position": "{position:'end', date:'today'}", "deprecated": true},
+      "documentsApi": {"position": "{position:'end', pageId:documentId}", "current": true}
+    },
+    "sseEvents": ["step", "ai-chunk", "tier-progress", "translation-focus", "craft-progress", "complete", "error"],
+    "keyFiles": {
+      "tieredProcessor": "lib/ai/tiered-processor.ts",
+      "craftApiClient": "lib/craft/api-client.ts",
+      "adaptiveUploader": "lib/craft/adaptive-uploader.ts",
+      "craftFormatter": "lib/craft/formatter.ts",
+      "streamRoute": "app/api/process/stream/route.ts"
+    }
+  },
+  
+  "filesModified": [
+    "lib/craft/api-client.ts",
+    "lib/craft/adaptive-uploader.ts",
+    "lib/craft/formatter.ts",
+    "hooks/useProcessStream.ts",
+    "components/ProcessingSteps.tsx",
+    "components/hero/steps/ProcessingStep.tsx",
+    "components/hero/HeroSection.tsx"
+  ],
+  
+  "relatedDocs": [
+    ".factory/docs/2025-12-18-fix-craft-api-position-format-add-action-items-progress-indicator.md",
+    ".factory/docs/2025-12-18-fix-craft-api-400-error-three-position-format-bugs.md",
+    ".factory/docs/2025-12-18-google-gemini-api-quota-exceeded-not-a-code-bug.md"
+  ],
+  
+  "lessonsLearned": [
+    "Multiple locations for same bug - Always grep for pattern across entire codebase",
+    "Next.js Turbopack limitation - Server-side lib files need restart",
+    "Distinguish API errors from code bugs - Quota errors ≠ code bugs",
+    "Add diagnostic logging proactively - Helps future debugging"
+  ],
+  
+  "memoryReferences": {
+    "serena": "session/craftie-debug-2025-12-18",
+    "core": "cmjarn5iv000hnq1ykvvyxzl7"
+  },
+  
+  "status": {
+    "codeFixesApplied": true,
+    "testingBlocked": "Google Gemini API quota exhaustion",
+    "recommendation": "Switch to OpenAI/Anthropic or wait for quota reset"
+  }
+}

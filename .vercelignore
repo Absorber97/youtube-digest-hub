@@ -1,0 +1,49 @@
+# Development files
+*.md
+!README.md
+.claude*
+.factory
+.serena
+.husky
+.github
+
+# Test files
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+tests/
+__tests__/
+coverage/
+.vitest/
+
+# Build tools
+*.config.js
+!next.config.*
+!tailwind.config.*
+!postcss.config.*
+
+# Editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local development
+.env.local
+.env.development
+.env.test
+
+# Documentation
+docs/
+*.log
+
+# Playwright
+playwright-report/
+test-results/
+playwright.config.ts
+
+# Monorepo siblings (these won't be in youtube-digest-hub anyway)
+../oak-management/
+../artifacts/
+../AGENTS.md
